@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Users</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial;
+      background: #f0f2f5;
+    }
+
+    .navbar {
+      background: #333;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    table {
+      width: 100%;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #333;
+      color: white;
+      padding: 12px;
+      text-align: left;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+      background: #f9f9f9;
+    }
+
+    .edit {
+      color: #2196F3;
+      text-decoration: none;
+      margin-right: 10px;
+    }
+
+    .delete {
+      color: red;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="navbar">
+    <span>Users</span>
+    <div>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/products">Products</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </div>
+  <div class="container">
+    <div class="top">
+      <h2>Users List</h2>
+      <a href="/users/add" class="btn">Add User</a>
+    </div>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Created At</th>
+        <th>Actions</th>
+      </tr>
+      <% users.forEach(u=> { %>
+        <tr>
+          <td>
+            <%= u.id %>
+          </td>
+          <td>
+            <%= u.name %>
+          </td>
+          <td>
+            <%= u.email %>
+          </td>
+          <td>
+            <%= new Date(u.created_at).toLocaleDateString() %>
+          </td>
+          <td>
+            <a href="/users/edit/<%= u.id %>" class="edit">Edit</a>
+            <a href="/users/delete/<%= u.id %>" class="delete" onclick="return confirm('Delete this user?')">
+              Delete</a>
+          </td>
+        </tr>
+        <% }) %>
+    </table>
+  </div>
+</body>
+
+</html>
